@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -109,7 +110,14 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    return  (path.charAt(0) == 'l')
+            ? (path.substring(1).chars()
+              .peek(a -> left = (a == 'l') ? left.left : left.right)
+              .reduce(0,(a,b) -> left.getRoot()))
+            : (path.substring(1).chars()
+              .peek(a -> right = (a == 'l') ? right.left : right.right)
+              .reduce(0,(a,b) -> right.getRoot()));
+    // Hmm, the aliasing... we can use that
   }
 
   /**

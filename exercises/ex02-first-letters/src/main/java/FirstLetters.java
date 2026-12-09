@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /**
  * Exercise (Chapter 1: Introduction to Java) — Strings and StringBuilder.
  *
@@ -25,7 +27,8 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+        return Arrays.stream(words.split(" "))
+                .map(a -> String.valueOf(a.charAt(0)))
+                .reduce("",(a,b) -> a+b);
     }
 }
