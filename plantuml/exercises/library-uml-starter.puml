@@ -27,19 +27,50 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
+' DONE: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+class Book extends Item {
+    - title : String
+    - catalogueNumber : String
+    + getTitle() : String
+    + getCatalogueNumber() : String
+}
+class DVD extends Item {
+    - title : String
+    - catalogueNumber : String
+    + getTitle() : String
+    + getCatalogueNumber() : String
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
+' DONE: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
+interface Borrowable extends Holdable {
+    + getLoanPeriod() : int
+}
+
+Book ..|> Borrowable
+DVD ..|> Borrowable
+
+' DONE: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+class Member 
+class Librarian extends Member
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
+' DONE: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold {
+    - item : Holdable 
+    - queue : Queue<Member>
+    + getItem() : Holdable
+    + add(holder : Member)
+    + take() : Member
+}
 
-' TODO: add the arrows between all of your types.
+' DONE: add the arrows between all of your types.
+
+Hold --o Holdable
+Hold --* Member
 
 @enduml

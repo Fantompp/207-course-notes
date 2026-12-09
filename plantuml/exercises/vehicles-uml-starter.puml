@@ -22,8 +22,20 @@ interface Chargeable {
   + charge() : void
 }
 
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
+' DONE: add "abstract class Vehicle", "class Car", and "class ElectricCar"
 '       (with their fields and methods), then add the arrows between all four
 '       types.
+abstract class Vehicle {
+- bob : Bob
++ vroom() : Bob
+}
+class Car extends Vehicle {
+- bob : Bob
++ vroom() : Bob
+}
+class ElectricCar extends Vehicle implements Chargeable {
+- bob : Bob
++ vroom() : Bob
+}
 
 @enduml
