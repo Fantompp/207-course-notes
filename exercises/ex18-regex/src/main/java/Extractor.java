@@ -1,7 +1,9 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * Exercise (Chapter 14: Regular Expressions) — extraction with Pattern and Matcher.
@@ -67,10 +69,11 @@ public class Extractor {
    * @return the course codes found, or an empty list if there are none (never null)
    */
   public static List<String> findCourseCodes(String text) {
-    List<String> results = new ArrayList<>();
-    // TODO: get a Matcher for text from COURSE_CODE, then loop with find(),
+    //List<String> results = new ArrayList<>();
+    // DONE: get a Matcher for text from COURSE_CODE, then loop with find(),
     //       adding matcher.group() to results each time.
-    return results;
+    return COURSE_CODE.matcher(text).results().map(MatchResult::group)
+            .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
@@ -82,10 +85,11 @@ public class Extractor {
    * @return the course numbers found, or an empty list if there are none (never null)
    */
   public static List<String> findCourseNumbers(String text) {
-    List<String> results = new ArrayList<>();
-    // TODO: same loop as above, but add matcher.group(1) — the text captured by
+    // List<String> results = new ArrayList<>();
+    // DONE: same loop as above, but add matcher.group(1) — the text captured by
     //       the parenthesised (\d{3}) group — instead of the whole match.
-    return results;
+    return COURSE_CODE.matcher(text).results().map(a -> a.group(1))
+            .collect(Collectors.toCollection(ArrayList::new));
   }
 
   /**
@@ -97,7 +101,7 @@ public class Extractor {
    * @return the text with each email address replaced by {@code ***}
    */
   public static String maskEmails(String text) {
-    // TODO: get a Matcher for text from EMAIL and return matcher.replaceAll(MASK).
-    return text;
+    // DONE: get a Matcher for text from EMAIL and return matcher.replaceAll(MASK).
+    return EMAIL.matcher(text).replaceAll(MASK);
   }
 }
